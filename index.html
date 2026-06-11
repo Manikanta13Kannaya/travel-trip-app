@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Travel Trip</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Travel Trip</h1>
+
+  <div class="steps">
+    <span id="s1" class="active">1. Details</span>
+    <span id="s2">2. Dates</span>
+    <span id="s3">3. Guests</span>
+    <span id="s4">4. Assistance</span>
+    <span id="s5">5. Confirm</span>
+  </div>
+
+  <div id="step1" class="step">
+    <h2>Your Details</h2>
+    <input type="text" id="name" placeholder="Name">
+    <p id="nameErr" class="error"></p>
+    <input type="text" id="startLocation" placeholder="Start Location">
+    <p id="startErr" class="error"></p>
+    <input type="text" id="endLocation" placeholder="End Location">
+    <p id="endErr" class="error"></p>
+    <button onclick="nextStep1()">Next</button>
+  </div>
+
+  <div id="step2" class="step hidden">
+    <h2>Date Selection</h2>
+    <label>Start Date</label>
+    <input type="date" id="startDate">
+    <p id="startDateErr" class="error"></p>
+    <label>End Date</label>
+    <input type="date" id="endDate">
+    <p id="endDateErr" class="error"></p>
+    <button onclick="previous(1)">Previous</button>
+    <button onclick="nextStep2()">Next</button>
+  </div>
+
+  <div id="step3" class="step hidden">
+    <h2>Guests</h2>
+    <div class="guest">Adults <button onclick="changeAdults(-1)">-</button><span id="adultCount">1</span><button onclick="changeAdults(1)">+</button></div>
+    <div class="guest">Children <button onclick="changeChildren(-1)">-</button><span id="childCount">0</span><button onclick="changeChildren(1)">+</button></div>
+    <div class="guest">Infants <button onclick="changeInfants(-1)">-</button><span id="infantCount">0</span><button onclick="changeInfants(1)">+</button></div>
+    <button onclick="previous(2)">Previous</button>
+    <button onclick="next(4)">Next</button>
+  </div>
+
+  <div id="step4" class="step hidden">
+    <h2>Travel Assistance</h2>
+    <input type="checkbox" id="needHelp" onchange="toggleAssistance()"> Travel Assistance Needed
+    <br><br>
+    <select id="assistanceType" class="hidden">
+      <option>Wheel Chair</option>
+      <option>Medical Assistance</option>
+      <option>Food Assistance</option>
+    </select>
+    <br><br>
+    <button onclick="previous(3)">Previous</button>
+    <button onclick="showConfirmation()">Next</button>
+  </div>
+
+  <div id="step5" class="step hidden">
+    <h2>Confirmation</h2>
+    <div id="summary"></div>
+    <button onclick="resetForm()">Cancel</button>
+    <button onclick="confirmTrip()">Confirm</button>
+  </div>
+
+  <div id="success" class="hidden">
+    <h2>Trip Confirmed Successfully 🎉</h2>
+    <button onclick="resetForm()">Book New Trip</button>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
